@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Guía de uso · Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#09090b;--card:#18181b;--card2:#111114;--line:#2a2a30;--txt:#f4f4f5;--mut:#a1a1aa;--blue:#3B82F6;--red:#DC2626}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+    .wrap{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:rgba(9,9,11,.94);backdrop-filter:blur(8px);padding:12px 0;border-bottom:1px solid var(--line);z-index:5}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),#1e40af);display:grid;place-items:center;font-size:13px}
+    .back{color:var(--mut);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:8px 12px;border-radius:10px;white-space:nowrap}
+    h1{font-size:30px;line-height:1.15;margin:22px 0 6px}
+    h2{font-size:22px;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+    h3{font-size:16px;margin:18px 0 6px}
+    p{margin:6px 0}
+    .lead{color:var(--mut);font-size:15px}
+    .num{flex:none;width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-weight:800;font-size:15px}
+    .num.red{background:var(--red)}
+    section.step{margin:30px 0;padding-top:18px;border-top:1px solid var(--line)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+    .muted{color:var(--mut)}
+    .small{font-size:13px}
+    .phone{width:min(390px,100%);margin:14px auto;border:8px solid #000;border-radius:28px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5);background:#000}
+    .phone img{width:100%;display:block}
+    .cap{text-align:center;color:var(--mut);font-size:12px;margin-top:6px}
+    .callout{background:#122036;border:1px solid #274c86;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+    .callout.warn{background:#2a1416;border-color:#7a2f35}
+    .callout.good{background:#0e2419;border-color:#215e3a}
+    .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em}
+    .pill.b{background:rgba(59,130,246,.18);color:#93c5fd;border:1px solid #3b82f6}
+    .pill.r{background:rgba(220,38,38,.18);color:#fca5a5;border:1px solid var(--red)}
+    ol,ul{padding-left:22px}
+    li{margin:8px 0}
+    code{background:#0c0c10;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:12px;font-family:ui-monospace,monospace;color:#cfe0ff}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:560px){.grid2{grid-template-columns:1fr}h1{font-size:26px}}
+    .foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center}
+    a.inline{color:#93c5fd}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="mark">VS</div><span>Guía de uso</span></div>
+    <a class="back" href="/">← Volver al estudio</a>
+  </div>
+
+  <h1>Tu primer video, paso a paso</h1>
+  <p class="lead">Guía corta para empezar desde el celular o la PC. El panel tiene <b>6 pestañas</b>: Proyectos, Crear, Escenas, Espía, Galería y Guía.</p>
+  <div class="callout">Todo lo que hagas queda guardado <b>solo en tu cuenta</b>. Cada persona crea su propia cuenta gratis (sin correo) y nadie ve los proyectos, videos ni análisis de otra cuenta.</div>
+
+  <section class="step">
+    <h2><span class="num">1</span> Entrar</h2>
+    <div class="card">
+      <p>Si es tu primera vez, toca <b>Crear cuenta</b>, elige usuario y contraseña (mínimo 8 caracteres) y entra. Es gratis, local y no pide correo.</p>
+      <p class="muted small">No hay recuperación de contraseña: guárdala. Para cambiar de cuenta: toca <b>Cerrar sesión</b> y entra con otra cuenta.</p>
+    </div>
+    <div class="phone"><img src="/static/guia/01-login.png" alt="Pantalla de entrada" /></div>
+    <div class="cap">Pantalla de entrada</div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span> Proyectos: tu mesa de trabajo</h2>
+    <div class="card">
+      <p>Cada <b>tarjeta</b> es un video, con su miniatura del estilo visual y su estado: <span class="pill b">Idea → Guion → Render → Listo</span>.</p>
+      <p class="muted small">Toca <b>+ Nuevo</b> para crear uno. Se abre la pestaña <b>Crear</b>.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span> Crear: estilo visual + tema</h2>
+    <div class="card">
+      <p><b>1) Estilo visual:</b> elige uno de los <b>7 presets</b> (cada uno ya trae paleta, subtítulos, ritmo y prioridades del Director):</p>
+      <div class="grid2">
+        <div><span class="pill b">Documental 3D</span><p class="small muted">Low-poly oscuro, dorado y misterioso. Subtítulos blancos con palabra clave amarilla.</p></div>
+        <div><span class="pill b">Roblox 3D</span><p class="small muted">Bloques, juego y promo. Banner superior limpio y subtítulos grandes con borde.</p></div>
+        <div><span class="pill b">Fruti Novela</span><p class="small muted">Drama de frutas estilo Pixar. Siempre en <b>Director Prompt → Flow</b> (Auto/Ollama bloqueado): pegas el guion y subes clips/imágenes.</p></div>
+        <div><span class="pill b">Caricatura 2D</span><p class="small muted">Explicador plano con cintas arriba, gráficos animados y subtítulos palabra por palabra.</p></div>
+        <div><span class="pill b">Infografía Vector</span><p class="small muted">Motion graphics vectorial. Único con caja azul de 4 esquinas, solo en palabras clave y números reales.</p></div>
+        <div><span class="pill b">UI Editorial</span><p class="small muted">Tarjetas glass SaaS oscuro cálido. Subtítulos arriba mezclando sans + serif itálica.</p></div>
+        <div><span class="pill b">Faceless</span><p class="small muted">Explicador estilo Faceless: escenas ilustradas/código, B-roll, recortes Real-UI, tipografía 3D para fechas y cifras, SFX automáticos.</p></div>
+        <div><span class="pill r">Modo Asistido</span><p class="small muted">Tú subes imagen o clip MP4 (máx 5 s) en cada escena.</p></div>
+      </div>
+      <p><b>2) Modo:</b> <b>Automático</b> o <b>Asistido</b> para 6 presets. <b>Fruti Novela</b> queda bloqueado en <b>Director Prompt → Flow</b> (Auto/Ollama con candado): el Director usa tu guion base o el ejemplo y genera prompts para Flow.</p>
+      <p><b>3) Tema, duración y guion:</b> escribe el tema y elige la duración (16 s, 30 s, 1 min, 2 min, 3 min, o 10 s demo). <b>La cantidad de escenas no es fija</b>: el Director analiza el guion y el ritmo y recomienda cuántas escenas de 3–5 s usar; puedes ajustarla si quieres. Luego toca <b>Generar guion</b>.</p>
+      <p class="muted small">Los overlays (datos, banners, cintas, palabras destacadas) son 100 % automáticos a partir de la frase real de cada escena. Nunca se inventan sellos ni contadores.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">4</span> Escenas: técnica, prompts y clips</h2>
+    <div class="card">
+      <p>Cada escena dura entre 3 y 5 segundos y muestra:</p>
+      <ul>
+        <li><b>Técnica elegida y por qué</b> (del catálogo HyperFrames).</li>
+        <li><b>Copiar texto de voz</b> y <b>Copiar prompt</b> (para Google Flow u otra IA de imagen/video).</li>
+        <li><b>Enviar a Flow</b> (opcional): solo aparece en Fruti Novela cuando activas Google Flow MCP en <code>.env</code> y el conector está listo.</li>
+        <li><b>Subir imagen o clip</b> (en modo Asistido / Fruti Flow; el clip debe durar 5 s o menos).</li>
+      </ul>
+      <p>Cuando todo esté listo, toca <b>Preview rápido (540×960)</b> o <b>Render final (1080×1920)</b>.</p>
+      <p class="muted small">Las <b>Opciones avanzadas</b> (voz, velocidad, JSON del guion y progreso en vivo) están plegadas: tócalas solo si quieres cambiar algo.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">5</span> Espía: ideas de YouTube y TikTok</h2>
+    <div class="card">
+      <p><b>YouTube</b> y <b>TikTok</b> están separados en dos pestañas. Pega el link, elige cuántos videos revisar y toca <b>Analizar</b>.</p>
+      <p>Cuando veas una buena idea, toca <b>→ Enviar al creador</b> y te llevará a <b>Crear</b> con el tema listo.</p>
+      <p class="muted small">La clave de TikTok (HasData) está guardada en el servidor: nunca aparece en pantalla.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">6</span> Galería: revisa y descarga</h2>
+    <div class="card">
+      <p>Aquí está tu video 9:16 con los <b>3 fotogramas de calidad</b> (inicio, medio y final). Sirven para detectar pantalla negra o texto cortado.</p>
+      <p>Toca <b>⬇ Descargar MP4</b> y publícalo en TikTok o Reels.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num red">★</span> Reglas de oro</h2>
+    <div class="card">
+      <ul>
+        <li>El video dura lo que dura la voz + una cola máxima de 0.5 s (cero silencio muerto).</li>
+        <li>Los subtítulos aparecen palabra por palabra sincronizados con la voz (nunca congelados ni en bucle).</li>
+        <li>La caja azul de 4 esquinas es exclusiva de <b>Infografía Vector</b> y solo marca palabras clave, cifras o nombres propios reales (nunca «la», «de», «por»…).</li>
+        <li>Si editas el guion a mano y quieres cambiar un texto: pestaña Escenas → Opciones avanzadas → JSON → Aplicar cambios.</li>
+      </ul>
+      <div class="callout good">Consejo: cuida los primeros 3 segundos. Ajusta la primera escena antes del render final.</div>
+    </div>
+  </section>
+
+  <div class="foot">Video Studio Pro · guía para principiantes · Windows y Linux</div>
+</div>
+</body>
+</html>

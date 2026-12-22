@@ -1,0 +1,42 @@
+.env
+**/.env
+**/.venv/
+**/node_modules/
+**/out/
+**/__pycache__/
+*.pyc
+.DS_Store
+/tmp/
+# local env / secrets
+.env.*
+!.env.example
+# runtime data (DB, renders, uploads, logs)
+data/
+**/data/
+!data/tests_10s/
+!data/tests_10s/report.json
+!data/tests_10s/REPORTE.md
+!data/tests_10s/**/qa_*.png
+web-studio/start_tunnel.sh
+# build/runtime outputs
+video-studio/out/
+video-studio/public/runtime/
+video-studio/.remotion/
+# python
+audio-pipeline/.venv/
+**/.pytest_cache/
+# OS/editor
+*.log
+Thumbs.db
+.idea/
+.vscode/
+# nested reference repos (large / external)
+/integrations/repos/
+
+# local agent bundles (large)
+.agents/
+**/.agents/
+
+# large test renders (keep report + qa pngs)
+data/tests_10s/**/*.mp4
+data/tests_10s/**/*.wav

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Video Studio Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">VS</div>
+        <div>
+          <div class="brand-name">Video Studio</div>
+          <div class="brand-sub">vertical 9:16 · móvil</div>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-btn active" data-tab="proyectos"><span class="nav-ic">▣</span><span>Proyectos</span></button>
+        <button class="nav-btn" data-tab="crear"><span class="nav-ic">✦</span><span>Crear</span></button>
+        <button class="nav-btn" data-tab="escenas"><span class="nav-ic">✎</span><span>Escenas</span></button>
+        <button class="nav-btn" data-tab="espia"><span class="nav-ic">◉</span><span>Espía</span></button>
+        <button class="nav-btn" data-tab="galeria"><span class="nav-ic">▦</span><span>Galería</span></button>
+        <button class="nav-btn" data-tab="guia"><span class="nav-ic">?</span><span>Guía</span></button>
+      </nav>
+      <div class="side-foot">
+        <form method="post" action="/logout"><button class="btn ghost btn-block" type="submit">Cerrar sesión</button></form>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">ESTUDIO DE VIDEO VERTICAL · 9:16</div>
+          <h1>Hola, <span class="accent">{{username}}</span></h1>
+          <p class="sub">Elige un estilo visual, escribe tu tema y crea el video. Todo se guarda solo en tu cuenta.</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn ghost" href="/guia" target="_blank">? Guía</a>
+          <div class="user-pill" title="Cuenta activa">Cuenta: {{username}}</div>
+        </div>
+      </header>
+
+      <!-- PROYECTOS -->
+      <section class="panel active" id="tab-proyectos">
+        <div class="section-head">
+          <div>
+            <h2>Proyectos</h2>
+            <p class="muted">Cada tarjeta es un video. Toca una para abrirla en <b>Escenas</b> o sigue el flujo: Crear → Escenas → Galería.</p>
+          </div>
+          <button class="btn primary" id="btnNewProject">+ Nuevo</button>
+        </div>
+        <div class="status-legend">
+          <span class="legend-item"><i class="dot st-idea"></i>Idea</span>
+          <span class="legend-item"><i class="dot st-guion"></i>Guion</span>
+          <span class="legend-item"><i class="dot st-render"></i>Render</span>
+          <span class="legend-item"><i class="dot st-listo"></i>Listo</span>
+        </div>
+        <div id="projectsGrid" class="projects-grid"></div>
+      </section>
+
+      <!-- CREAR -->
+      <section class="panel" id="tab-crear">
+        <div class="section-head">
+          <div>
+            <h2>Crear</h2>
+            <p class="muted">1) Elige el estilo visual. 2) Escribe el tema. 3) Genera el guion.</p>
+          </div>
+          <div class="row tight">
+            <select id="crearProjectSelect" class="select"></select>
+            <button class="btn ghost" id="btnNewFromCrear">+ Nuevo</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>1) Estilo visual (7 presets)</h3>
+          <p class="muted small">Cada preset ya trae su paleta, subtítulos, ritmo y prioridades del Director. Elige uno.</p>
+          <div id="presetGrid" class="preset-grid"></div>
+          <div id="presetInfo" class="preset-info"></div>
+        </div>
+
+        <div class="card">
+          <h3>2) Modo de trabajo</h3>
+          <div class="mode-row" id="modeRow">
+            <button class="mode-btn" data-mode="auto" id="modeAuto">Automático <small>· el motor crea todo</small></button>
+            <button class="mode-btn" data-mode="asistido" id="modoAsistido">Asistido <small>· tú subes clips/imágenes por escena</small></button>
+          </div>
+          <div id="modeNote" class="hint"></div>
+        </div>
+
+        <div class="card">
+          <h3>3) Tema y guion</h3>
+          <label>Tema del video</label>
+          <textarea id="crearTema" rows="2" placeholder="Ej: El misterio del desierto que desapareció del mapa"></textarea>
+          <label>Duración</label>
+          <div class="chip-row" id="durChips">
+            <button class="chip active" data-dur="10">10 s <small>demo</small></button>
+            <button class="chip" data-dur="16">16 s</button>
+            <button class="chip" data-dur="30">30 s</button>
+            <button class="chip" data-dur="60">1 min</button>
+            <button class="chip" data-dur="120">2 min</button>
+            <button class="chip" data-dur="180">3 min</button>
+          </div>
+          <p class="hint" id="sceneCountHint">La cantidad de escenas <b>no es fija</b>: el Director analiza tu guion y el ritmo y recomienda cuántas escenas de 3–5 s convienen. Después puedes ajustarla.</p>
+          <label class="check"><input type="checkbox" id="crearUseReport" /> Usar mi último análisis del Espía como referencia</label>
+
+          <details class="adv" id="manualBox">
+            <summary>Tu guion (opcional) — escribe el texto tal cual se narrará</summary>
+            <textarea id="crearManual" rows="5" placeholder="Pega o escribe tu guion en español. El Director lo partirá en escenas de 3–5 s, elegirá técnicas y preparará overlays automáticamente."></textarea>
+            <p class="hint" id="manualHint">Si lo dejas vacío: se usa IA si hay clave configurada u Ollama; si no, se usa el ejemplo del preset para esa duración (deja el tema vacío) o te pedirá pegar tu guion.</p>
+          </details>
+
+          <div class="row wrap mt12">
+            <button class="btn primary" id="btnGenerateGuion">✨ Generar guion</button>
+            <span id="engineNote" class="muted small"></span>
+          </div>
+          <div id="crearStatus" class="status-pill neutral mt8">Listo para crear</div>
+        </div>
+      </section>
+
+      <!-- ESCENAS -->
+      <section class="panel" id="tab-escenas">
+        <div class="section-head">
+          <div>
+            <h2>Escenas</h2>
+            <p class="muted">Revisa cada escena: técnica elegida y por qué, texto de voz y prompt visual. En Modo Asistido sube tu imagen o clip (máx 5 s).</p>
+          </div>
+          <div class="row tight">
+            <select id="escenasProjectSelect" class="select"></select>
+            <button class="btn ghost" id="btnReloadEscenas">Cargar</button>
+          </div>
+        </div>
+
+        <div class="card" id="escenasMetaCard">
+          <div class="pill-row" id="escenasMeta"></div>
+          <div id="sceneRecBox" class="scene-rec hidden">
+            <div class="scene-rec-main">
+              <div class="scene-rec-title">Escenas recomendadas por el Director</div>
+              <div id="sceneRecText" class="muted small"></div>
+            </div>
+            <div class="scene-rec-actions">
+              <label class="small muted" for="sceneCountAdjust">Ajustar cantidad (opcional)</label>
+              <div class="row tight">
+                <input id="sceneCountAdjust" type="number" min="1" max="60" step="1" class="input-compact" />
+                <button class="btn ghost" id="btnResplitScenes" type="button">Aplicar cantidad</button>
+              </div>
+            </div>
+          </div>
+          <div id="flowStatusBox" class="flow-status hidden"></div>
+        </div>
+
+        <div id="scenesList" class="scenes-editor"></div>
+
+        <div class="card" id="renderCard">
+          <h3>Renderizar</h3>
+          <p class="muted small">Preview = rápido (540x960) para revisar. Final = 1080x1920 H.264/AAC listo para publicar. Voz y ritmo se ajustan solos.</p>
+          <div class="row wrap">
+            <button class="btn primary" id="btnPreview">▶ Preview rápido (540x960)</button>
+            <button class="btn red" id="btnFinal">● Render final (1080x1920)</button>
+            <button class="btn ghost" id="btnCancelJob">Cancelar</button>
+          </div>
+          <div class="row mt8">
+            <div id="jobStatus" class="status-pill neutral">Sin proceso activo</div>
+            <span id="renderHint" class="muted small"></span>
+          </div>
+        </div>
+
+        <details class="adv card" id="advBox">
+          <summary>⚙ Opciones avanzadas</summary>
+          <div class="grid two mt12">
+            <div>
+              <label>Voz del narrador</label>
+              <select id="renderVoice">
+                <option value="es-MX-JorgeNeural">Jorge (México) — recomendado</option>
+                <option value="es-ES-AlvaroNeural">Álvaro (España)</option>
+              </select>
+              <label>Velocidad de voz (rate)</label>
+              <input id="renderRate" placeholder="+0%" />
+              <label>Guion JSON (editable)</label>
+              <textarea id="guionEditor" class="code" rows="14" spellcheck="false" placeholder="Aquí aparece el guion JSON del proyecto..."></textarea>
+              <div class="row wrap mt8">
+                <button class="btn ghost" id="btnApplyJson">Aplicar cambios del JSON</button>
+              </div>
+            </div>
+            <div>
+              <label>Progreso en vivo</label>
+              <pre id="logs" class="pre logs">Aquí aparecerá el progreso cuando hagas un Preview o Render.</pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ESPIA -->
+      <section class="panel" id="tab-espia">
+        <div class="section-head">
+          <div>
+            <h2>Espía</h2>
+            <p class="muted">Busca ideas que funcionan. YouTube y TikTok van por separado. Cuando veas una buena idea, tócala para enviarla a <b>Crear</b>.</p>
+          </div>
+        </div>
+        <div class="spy-switch">
+          <button class="spy-tab youtube active" id="spyTabYt" data-spy="yt">▶ YouTube <small>(gratis)</small></button>
+          <button class="spy-tab tiktok" id="spyTabTt" data-spy="tt">♪ TikTok <small>(HasData)</small></button>
+        </div>
+
+        <div id="spy-yt" class="spy-pane active">
+          <div class="grid two">
+            <div class="card">
+              <h3>Analizar canal o video de YouTube</h3>
+              <p class="muted small">Pega un link de YouTube. Estudia nicho, duración ideal, vistas, títulos y ganchos.</p>
+              <label>Link de YouTube (canal o video)</label>
+              <input id="ytUrl" type="url" placeholder="https://www.youtube.com/@canal" />
+              <div class="row">
+                <div class="grow"><label>Cuántos videos revisar</label><input id="ytMax" type="number" min="1" max="30" value="15" /></div>
+                <div style="align-self:end"><button class="btn red" id="btnAnalyzeYt">Analizar YouTube</button></div>
+              </div>
+              <div class="divider"></div>
+              <h4>Canales guardados (YouTube)</h4>
+              <div class="row">
+                <input id="ytSaveName" class="grow" placeholder="Nombre del canal (ej: Misterios)" />
+                <button class="btn ghost" id="btnSaveYtChannel">Guardar canal</button>
+              </div>
+              <div id="ytChannels" class="channel-list"></div>
+            </div>
+            <div class="card">
+              <h3>Resultado rápido</h3>
+              <div id="ytStatus" class="status-pill neutral">Listo para analizar</div>
+              <pre id="ytSummary" class="pre small">Aquí verás el resumen cuando termines un análisis.</pre>
+              <div id="ytSendWrap" class="row wrap mt8"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="spy-tt" class="spy-pane">
+          <div class="grid two">
+            <div class="card">
+              <h3>Analizar cuenta o video de TikTok</h3>
+              <p class="muted small">Pega un link de TikTok. Usa tu clave HasData guardada en el servidor (no se muestra en pantalla).</p>
+              <label>Link de TikTok (cuenta o video)</label>
+              <input id="ttUrl" type="url" placeholder="https://www.tiktok.com/@cuenta" />
+              <div class="row">
+                <div class="grow"><label>Cuántos videos revisar</label><input id="ttMax" type="number" min="1" max="30" value="15" /></div>
+                <div style="align-self:end"><button class="btn primary" id="btnAnalyzeTt">Analizar TikTok</button></div>
+              </div>
+              <div class="divider"></div>
+              <h4>Cuentas guardadas (TikTok)</h4>
+              <div class="row">
+                <input id="ttSaveName" class="grow" placeholder="Nombre de la cuenta" />
+                <button class="btn ghost" id="btnSaveTtChannel">Guardar cuenta</button>
+              </div>
+              <div id="ttChannels" class="channel-list"></div>
+            </div>
+            <div class="card">
+              <h3>Resultado rápido</h3>
+              <div id="ttStatus" class="status-pill neutral">Listo para analizar</div>
+              <pre id="ttSummary" class="pre small">Aquí verás el resumen cuando termines un análisis.</pre>
+              <div id="ttSendWrap" class="row wrap mt8"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Banco de Títulos y Hashtags</h3>
+            <div class="row tight">
+              <input id="libSearch" placeholder="Buscar por nicho o palabra..." />
+              <button class="btn ghost" id="btnReloadLib">Recargar</button>
+            </div>
+          </div>
+          <div class="grid two">
+            <div>
+              <label>Título</label>
+              <input id="libTitle" placeholder="Escribe un título que te guste" />
+              <label>Nicho</label>
+              <input id="libNiche" placeholder="Ej: misterios, historia..." />
+              <label>Hashtags</label>
+              <input id="libTags" placeholder="#historia #misterio #viral" />
+              <button class="btn primary mt8" id="btnSaveLib">Guardar en mi banco</button>
+            </div>
+            <div>
+              <div id="libList" class="lib-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Historial de análisis (tu cuenta)</h3><button class="btn ghost" id="btnReloadAnalyses">Recargar</button></div>
+          <div id="analysesList" class="analyses-list"></div>
+        </div>
+      </section>
+
+      <!-- GALERIA -->
+      <section class="panel" id="tab-galeria">
+        <div class="section-head">
+          <div>
+            <h2>Galería</h2>
+            <p class="muted">Mira tu video, revisa los 3 fotogramas de calidad (inicio, medio, final) y descárgalo a tu teléfono.</p>
+          </div>
+          <div class="row tight">
+            <select id="galleryProjectSelect" class="select"></select>
+            <button class="btn ghost" id="btnRefreshGallery">Actualizar</button>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h3>Video (9:16)</h3>
+            <div id="galleryVideo" class="gallery-video"></div>
+            <div id="renderList" class="render-list mt12"></div>
+          </div>
+          <div class="card">
+            <h3>Fotogramas de verificación (3)</h3>
+            <p class="muted small">Inicio, medio y final. Confirman que no hay pantalla negra y que el texto queda en zona segura.</p>
+            <div id="framesGrid" class="frames-grid"></div>
+            <div id="qaNote" class="muted small mt8"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GUIA -->
+      <section class="panel" id="tab-guia">
+        <div class="section-head">
+          <div>
+            <h2>Guía</h2>
+            <p class="muted">Aprende el flujo completo en 2 minutos: 6 pestañas, de la idea al MP4.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Flujo recomendado</h3>
+          <ol class="guide-steps">
+            <li><b>Proyectos:</b> toca <b>+ Nuevo</b> y ponle nombre a tu video.</li>
+            <li><b>Crear:</b> elige uno de los 7 estilos visuales, modo Automático o Asistido, escribe el tema y la duración (16 s, 30 s, 60 s, 2 min o 3 min) y toca <b>Generar guion</b>.</li>
+            <li><b>Escenas:</b> revisa técnica + por qué, copia el prompt visual para Google Flow o tu generador, y si estás en Modo Asistido sube la imagen o el clip (máx 5 s). Luego <b>Preview</b> o <b>Render final</b>.</li>
+            <li><b>Espía:</b> analiza canales de YouTube o cuentas de TikTok y envía la mejor idea a <b>Crear</b>.</li>
+            <li><b>Galería:</b> mira el video, revisa los 3 fotogramas QA y descarga el MP4.</li>
+            <li><b>Guía:</b> esta página, siempre disponible.</li>
+          </ol>
+          <a class="btn primary" href="/guia" target="_blank">Abrir guía visual completa</a>
+        </div>
+        <div class="card">
+          <h3>Los 7 estilos visuales</h3>
+          <div id="guidePresets" class="preset-grid small"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bnav active" data-tab="proyectos"><span>▣</span><small>Proyectos</small></button>
+    <button class="bnav" data-tab="crear"><span>✦</span><small>Crear</small></button>
+    <button class="bnav" data-tab="escenas"><span>✎</span><small>Escenas</small></button>
+    <button class="bnav" data-tab="espia"><span>◉</span><small>Espía</small></button>
+    <button class="bnav" data-tab="galeria"><span>▦</span><small>Galería</small></button>
+    <button class="bnav" data-tab="guia"><span>?</span><small>Guía</small></button>
+  </nav>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle">Nuevo proyecto</h3>
+      <label>Nombre del proyecto</label>
+      <input id="modalProjectName" placeholder="Ej: Misterio del desierto" />
+      <label>Tema / idea (opcional)</label>
+      <input id="modalProjectTopic" placeholder="Ej: Una ciudad perdida bajo la arena" />
+      <label>Estilo visual</label>
+      <select id="modalPreset"></select>
+      <div class="row mt12">
+        <button class="btn ghost" id="modalCancel">Cancelar</button>
+        <button class="btn primary" id="modalCreate">Crear proyecto</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

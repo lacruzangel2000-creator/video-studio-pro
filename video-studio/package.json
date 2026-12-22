@@ -1,0 +1,39 @@
+{
+  "name": "video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion + Three.js vertical documentary studio (cloud, no GPU)",
+  "scripts": {
+    "start": "remotion studio",
+    "render:preview": "remotion render TestComposition out/preview-540x960.mp4 --gl=swangle --concurrency=1 --scale=0.5 --log=error",
+    "render:final": "remotion render TestComposition out/final-1080x1920.mp4 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac --log=error",
+    "frames:check": "mkdir -p out/frames && ffmpeg -y -i out/preview-540x960.mp4 -vf \"fps=1/2,scale=540:960\" -frames:v 6 out/frames/frame_%02d.png && ls -lh out/frames/frame_*.png",
+    "render": "remotion render",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.444",
+    "@remotion/three": "4.0.444",
+    "@remotion/captions": "4.0.444",
+    "@remotion/paths": "4.0.444",
+    "@react-three/fiber": "8.17.14",
+    "@react-three/drei": "9.122.0",
+    "@react-three/postprocessing": "2.19.1",
+    "d3-contour": "4.0.2",
+    "d3-geo": "3.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.444",
+    "roughjs": "4.6.6",
+    "three": "0.178.0",
+    "three-globe": "2.45.2",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.178.1",
+    "typescript": "5.8.3"
+  }
+}

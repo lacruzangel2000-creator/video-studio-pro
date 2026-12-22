@@ -1,0 +1,119 @@
+{
+  "version": "2.0",
+  "idioma": "es",
+  "nota": "Guiones naturales en español, sin plantillas mad-libs ni frases rotas. El campo rate ajusta la velocidad de edge-tts para que la voz quede cerca de la duración objetivo. Son ejemplos listos para el modo manual limpio y para las pruebas por preset; el usuario puede editarlos o escribir los suyos.",
+  "examples": {
+    "docu_3d": {
+      "10": {
+        "tema": "La tumba de Tutankamón",
+        "rate": "+10%",
+        "duracion": 10,
+        "texto": "En 1922, Howard Carter abrió la tumba de Tutankamón. Dentro halló cinco mil objetos de oro. La momia del faraón seguía intacta.",
+        "highlights": ["1922", "Tutankamón", "oro", "faraón"]
+      },
+      "16": {
+        "tema": "La tumba de Tutankamón",
+        "rate": "+6%",
+        "duracion": 16,
+        "texto": "En 1922, Howard Carter abrió la tumba de Tutankamón en el Valle de los Reyes. Dentro halló más de cinco mil objetos, entre ellos la famosa máscara de oro. La momia del faraón seguía intacta. El mundo entero quedó fascinado con ese hallazgo.",
+        "highlights": ["1922", "Tutankamón", "oro", "faraón"]
+      }
+    },
+    "roblox_3d": {
+      "10": {
+        "tema": "El inicio de los videojuegos",
+        "rate": "+5%",
+        "duracion": 10,
+        "texto": "En 1972, Atari lanzó Pong. Solo tenía dos paletas y una pelota. Aun así, conquistó al mundo entero.",
+        "highlights": ["1972", "Atari", "Pong"]
+      },
+      "16": {
+        "tema": "El inicio de los videojuegos",
+        "rate": "+4%",
+        "duracion": 16,
+        "texto": "En 1972, Atari lanzó Pong en las máquinas de monedas. Solo tenía dos paletas, una pelota y un marcador. Al principio casi nadie creyó en ese juego tan simple. Aun así, conquistó al mundo entero.",
+        "highlights": ["1972", "Atari", "Pong"]
+      }
+    },
+    "fruti_novela": {
+      "10": {
+        "tema": "La carta secreta de la cocina",
+        "rate": "+3%",
+        "duracion": 10,
+        "texto": "La manzana roja llegó a la cocina con un secreto. El plátano le escribió una carta. Esa noche, todo cambió entre las frutas.",
+        "highlights": ["manzana", "plátano", "carta"]
+      },
+      "16": {
+        "tema": "La carta secreta de la cocina",
+        "rate": "+4%",
+        "duracion": 16,
+        "texto": "La manzana roja llegó a la cocina con un secreto que no podía guardar. El plátano, que todo lo escuchaba desde el frutero, le escribió una carta. Nadie imaginó lo que diría esa nota. Esa noche, todo cambió entre las frutas.",
+        "highlights": ["manzana", "plátano", "carta"]
+      }
+    },
+    "caricatura_2d": {
+      "10": {
+        "tema": "¿Por qué el cielo es azul?",
+        "rate": "+2%",
+        "duracion": 10,
+        "texto": "El cielo se ve azul por una razón. Las moléculas del aire dispersan la luz azul. El Sol envía todos los colores y gana el azul.",
+        "highlights": ["cielo", "moléculas", "Sol", "azul"]
+      },
+      "16": {
+        "tema": "¿Por qué el cielo es azul?",
+        "rate": "+3%",
+        "duracion": 16,
+        "texto": "¿Alguna vez te preguntaste por qué el cielo se ve azul? La luz del Sol parece blanca, pero trae todos los colores. Las moléculas del aire dispersan mucho más la luz azul. Por eso, cuando miramos hacia arriba, gana el azul.",
+        "highlights": ["cielo", "Sol", "moléculas", "azul"]
+      }
+    },
+    "infografia_vector": {
+      "10": {
+        "tema": "El océano y el clima",
+        "rate": "+7%",
+        "duracion": 10,
+        "texto": "Los océanos absorben gran parte del dióxido de carbono. El mar guarda el 90 % del calor. Sin él, el planeta se calienta.",
+        "highlights": ["océanos", "dióxido", "mar", "90 %"]
+      },
+      "16": {
+        "tema": "El océano y el clima",
+        "rate": "+5%",
+        "duracion": 16,
+        "texto": "Los océanos absorben gran parte del dióxido de carbono que emitimos. Ese gas calienta el planeta. Además, el mar guarda cerca del 90 % del calor extra. Sin ese océano, la superficie sería mucho más caliente.",
+        "highlights": ["océanos", "dióxido", "mar", "90 %"]
+      }
+    },
+    "ui_editorial": {
+      "10": {
+        "tema": "Producto que no necesita gritar",
+        "rate": "+0%",
+        "duracion": 10,
+        "texto": "Un buen producto no necesita gritar. Explica su valor con claridad y mide cada paso. La confianza se construye con constancia.",
+        "highlights": ["producto", "valor", "confianza", "constancia"]
+      },
+      "16": {
+        "tema": "Producto que no necesita gritar",
+        "rate": "+0%",
+        "duracion": 16,
+        "texto": "Un buen producto no necesita gritar. Explica su valor en una frase clara y mide cada paso. La confianza se construye con constancia, no con promesas. Cuando el resultado habla, sobran las palabras.",
+        "highlights": ["producto", "valor", "confianza", "constancia"]
+      }
+    },
+    "faceless": {
+      "10": {
+        "tema": "El año más caluroso registrado",
+        "rate": "+12%",
+        "duracion": 10,
+        "texto": "En 2024, la NASA confirmó el año más caluroso. El océano guarda el 90 % del calor. Los científicos vigilan el mar.",
+        "highlights": ["2024", "NASA", "océano", "90 %"]
+      },
+      "16": {
+        "tema": "El año más caluroso registrado",
+        "rate": "+8%",
+        "duracion": 16,
+        "texto": "En 2024, la NASA confirmó el año más caluroso registrado en la Tierra. El océano absorbe cerca del 90 % del calor extra del planeta. Sin ese amortiguador, la superficie sería mucho más caliente. Por eso, los científicos vigilan el mar cada día.",
+        "highlights": ["2024", "NASA", "océano", "90 %"]
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+edge-tts>=6.1.0
+stable-ts>=2.19.0
+faster-whisper>=1.0.0
+yt-dlp>=2024.8.6

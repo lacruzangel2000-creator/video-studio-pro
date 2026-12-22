@@ -1,0 +1,556 @@
+{
+  "version": "1.0",
+  "actualizado": "2026-12-21",
+  "idioma": "es",
+  "regla_de_oro": "Elegir SOLO los recursos que pide el guion y el preset seleccionado: máximo 1 estilo base + 1 o 2 apoyos puntuales por video. PROHIBIDO meter todos los efectos en un mismo video.",
+  "tecnicas": [
+    {
+      "id": "script_editing",
+      "nombre": "Script-based editing",
+      "descripcion": "Montaje guiado por el ritmo exacto del guion: cortes, bloques de subtítulos y duración de escena salen del texto y de los tiempos reales de stable-ts.",
+      "cuando_usar": "Siempre como columna vertebral del montaje; no añade efectos, ordena el ritmo.",
+      "rol": "apoyo"
+    },
+    {
+      "id": "edit_your_own_footage",
+      "nombre": "Edit your own footage",
+      "descripcion": "Integra clips o fotos subidos por el usuario (PNG/JPG con Ken Burns suave o MP4 de hasta 5 s) como fondo real de una escena.",
+      "cuando_usar": "Cuando el usuario sube una imagen o un clip en Modo Asistido para esa escena.",
+      "rol": "apoyo"
+    },
+    {
+      "id": "captions_on_your_video",
+      "nombre": "Captions on your video",
+      "descripcion": "Subtítulos exactos palabra por palabra alineados con stable-ts, con filtro estricto por tiempo real (currentMs >= startMs && currentMs < endMs).",
+      "cuando_usar": "Siempre activo en todos los presets; el estilo visual lo define el preset.",
+      "rol": "transversal"
+    },
+    {
+      "id": "remake_any_video",
+      "nombre": "Remake any video",
+      "descripcion": "Reinterpreta ritmo, estructura y gancho de una referencia analizada en Espía sin copiar contenido.",
+      "cuando_usar": "Solo cuando el usuario envía una referencia del Espía al creador y el guion lo justifica.",
+      "rol": "apoyo"
+    },
+    {
+      "id": "launch_video_from_your_website",
+      "nombre": "Launch video from your website",
+      "descripcion": "Muestra capturas o UI real de una app o web cuando el tema trata de productos, lanzamientos o sitios.",
+      "cuando_usar": "Cuando la escena menciona una web, app, producto digital o lanzamiento.",
+      "rol": "apoyo"
+    },
+    {
+      "id": "faceless_explainer",
+      "nombre": "Faceless explainer",
+      "descripcion": "Explicador sin rostro con escenas ilustradas atmosféricas, B-roll gratuito (Pexels, Pixabay, NASA, Wikimedia Commons), recortes puntuales y SFX automáticos.",
+      "cuando_usar": "Estilo base del preset faceless; ideal para ciencia, datos y curiosidades.",
+      "rol": "base"
+    },
+    {
+      "id": "flat_cartoon_explainer",
+      "nombre": "Flat cartoon explainer",
+      "descripcion": "Muñecos y gráficos planos animados para explicar ideas paso a paso con cintillos simples.",
+      "cuando_usar": "Estilo base del preset caricatura_2d.",
+      "rol": "base"
+    },
+    {
+      "id": "real_ui_motion_graphics",
+      "nombre": "Real-UI motion graphics",
+      "descripcion": "Recortes de noticias, documentos o UI con zoom y resaltado para cuando el guion cita fuentes, estudios o datos.",
+      "cuando_usar": "Cuando la escena menciona un estudio, informe, noticia, documento o cifra con fuente.",
+      "rol": "apoyo"
+    },
+    {
+      "id": "3d_one_take_trailer",
+      "nombre": "3D one-take trailer",
+      "descripcion": "Cámara continua con sensación 3D low-poly para aperturas, misterios o escenas atmosféricas (en ARM64 sin GPU se renderiza con fallback 2D/SVG limpio).",
+      "cuando_usar": "Estilo base de docu_3d, roblox_3d y fallback de fruti_novela.",
+      "rol": "base"
+    },
+    {
+      "id": "3d_type",
+      "nombre": "3D type",
+      "descripcion": "Tipografía 3D dramática (extrusión y sombra dura) SOLO para fechas, cifras o ganchos clave que aparecen literalmente en el guion.",
+      "cuando_usar": "Como apoyo puntual (máximo una escena por video) cuando la escena contiene un año, porcentaje o cifra literal.",
+      "rol": "apoyo"
+    },
+    {
+      "id": "remotion_project_ported",
+      "nombre": "Remotion project, ported",
+      "descripcion": "Componentes y animaciones Remotion reutilizables: tarjetas glass, gráficos vectoriales y UI editorial animada.",
+      "cuando_usar": "Estilo base de infografia_vector y ui_editorial.",
+      "rol": "base"
+    },
+    {
+      "id": "generative_motion",
+      "nombre": "Generative motion",
+      "descripcion": "Fondos geométricos y abstractos en movimiento sutil para transiciones y escenas de paso.",
+      "cuando_usar": "Como apoyo puntual en cortinillas o cambios de idea; nunca como fondo de todo el video.",
+      "rol": "apoyo"
+    }
+  ],
+  "presets": {
+    "docu_3d": {
+      "id": "docu_3d",
+      "nombre": "Documental 3D",
+      "lema": "Low-poly oscuro, dorado y misterioso",
+      "descripcion": "Documental 3D low-poly oscuro con tarjetas negras/doradas limpias sin recorte y subtítulos blancos con palabra clave amarilla.",
+      "thumb": "/presets/docu_3d.png",
+      "modo_sugerido": "auto",
+      "base_tecnica": "3d_one_take_trailer",
+      "apoyos": [
+        "3d_type",
+        "generative_motion",
+        "real_ui_motion_graphics"
+      ],
+      "paleta": {
+        "bg": "#08080c",
+        "surface": "#101017",
+        "accent": "#E8B44A",
+        "accent2": "#B8862F",
+        "text": "#FFFFFF",
+        "muted": "#B9B2A2",
+        "highlight": "#FFD24A",
+        "chip_bg": "#0B0B10",
+        "chip_border": "#E8B44A"
+      },
+      "subtitulos": {
+        "estilo": "keyword_yellow",
+        "posicion": "abajo",
+        "resaltado": "color",
+        "caja_azul": false,
+        "palabras_por_bloque": 4,
+        "tamano": 58
+      },
+      "overlays": {
+        "banner_superior": true,
+        "tarjeta_dato": true,
+        "sello_auto": false,
+        "contador_auto": false
+      },
+      "ritmo": {
+        "min": 3,
+        "max": 5
+      },
+      "sfx": false
+    },
+    "roblox_3d": {
+      "id": "roblox_3d",
+      "nombre": "Roblox 3D",
+      "lema": "Bloques, juego y promo",
+      "descripcion": "Escenas 3D en bloques estilo juego/promo, banner superior limpio y subtítulos grandes con borde grueso.",
+      "thumb": "/presets/roblox_3d.png",
+      "modo_sugerido": "auto",
+      "base_tecnica": "3d_one_take_trailer",
+      "apoyos": [
+        "3d_type",
+        "remotion_project_ported"
+      ],
+      "paleta": {
+        "bg": "#0E1626",
+        "surface": "#18233B",
+        "accent": "#22C55E",
+        "accent2": "#38BDF8",
+        "text": "#FFFFFF",
+        "muted": "#B6C2D9",
+        "highlight": "#FDE047",
+        "chip_bg": "#0B1220",
+        "chip_border": "#38BDF8"
+      },
+      "subtitulos": {
+        "estilo": "outline_gigante",
+        "posicion": "abajo",
+        "resaltado": "color",
+        "caja_azul": false,
+        "palabras_por_bloque": 4,
+        "tamano": 66
+      },
+      "overlays": {
+        "banner_superior": true,
+        "tarjeta_dato": true,
+        "sello_auto": false,
+        "contador_auto": false
+      },
+      "ritmo": {
+        "min": 3,
+        "max": 5
+      },
+      "sfx": false
+    },
+    "fruti_novela": {
+      "id": "fruti_novela",
+      "nombre": "Fruti Novela",
+      "lema": "Drama 3D de frutas y verduras",
+      "descripcion": "Novela dramática de frutas/vegetales 3D estilo Pixar. Siempre preselecciona Modo Asistido para crear clips afuera (Google Flow u otra herramienta) y subirlos al panel; si no hay clip, usa fallback 2D/SVG limpio.",
+      "thumb": "/presets/fruti_novela.png",
+      "modo_sugerido": "asistido",
+      "base_tecnica": "edit_your_own_footage",
+      "apoyos": [
+        "3d_one_take_trailer",
+        "3d_type"
+      ],
+      "paleta": {
+        "bg": "#2A0E1B",
+        "surface": "#3A1426",
+        "accent": "#FF7A9A",
+        "accent2": "#FFD166",
+        "text": "#FFFFFF",
+        "muted": "#F3C6D3",
+        "highlight": "#FFE27A",
+        "chip_bg": "#250C17",
+        "chip_border": "#FF8FA8"
+      },
+      "subtitulos": {
+        "estilo": "novela_suave",
+        "posicion": "abajo",
+        "resaltado": "color",
+        "caja_azul": false,
+        "palabras_por_bloque": 4,
+        "tamano": 58
+      },
+      "overlays": {
+        "banner_superior": false,
+        "tarjeta_dato": false,
+        "sello_auto": false,
+        "contador_auto": false
+      },
+      "ritmo": {
+        "min": 3,
+        "max": 5
+      },
+      "sfx": false
+    },
+    "caricatura_2d": {
+      "id": "caricatura_2d",
+      "nombre": "Caricatura 2D",
+      "lema": "Explicador plano y divertido",
+      "descripcion": "Explicador 2D plano con cintillos superiores, gráficos simples animados y subtítulos palabra por palabra abajo.",
+      "thumb": "/presets/caricatura_2d.png",
+      "modo_sugerido": "auto",
+      "base_tecnica": "flat_cartoon_explainer",
+      "apoyos": [
+        "script_editing",
+        "generative_motion"
+      ],
+      "paleta": {
+        "bg": "#FFF7E6",
+        "surface": "#FFFFFF",
+        "accent": "#F97316",
+        "accent2": "#2563EB",
+        "text": "#111827",
+        "muted": "#6B7280",
+        "highlight": "#F97316",
+        "chip_bg": "#111827",
+        "chip_border": "#F97316"
+      },
+      "subtitulos": {
+        "estilo": "palabra_a_palabra",
+        "posicion": "abajo",
+        "resaltado": "pop",
+        "caja_azul": false,
+        "palabras_por_bloque": 3,
+        "tamano": 62
+      },
+      "overlays": {
+        "banner_superior": true,
+        "tarjeta_dato": true,
+        "sello_auto": false,
+        "contador_auto": false
+      },
+      "ritmo": {
+        "min": 3,
+        "max": 5
+      },
+      "sfx": true
+    },
+    "infografia_vector": {
+      "id": "infografia_vector",
+      "nombre": "Infografía Vector",
+      "lema": "Datos y vector limpio",
+      "descripcion": "Motion graphics vectoriales limpios. ÚNICO preset con caja azul de 4 esquinas, y SOLO en palabras clave reales o números (PROHIBIDO en conectores como la, de, por, sobre, fuera).",
+      "thumb": "/presets/infografia_vector.png",
+      "modo_sugerido": "auto",
+      "base_tecnica": "remotion_project_ported",
+      "apoyos": [
+        "real_ui_motion_graphics",
+        "3d_type",
+        "generative_motion"
+      ],
+      "paleta": {
+        "bg": "#071426",
+        "surface": "#0D2038",
+        "accent": "#38BDF8",
+        "accent2": "#F59E0B",
+        "text": "#FFFFFF",
+        "muted": "#A8C1DC",
+        "highlight": "#FFFFFF",
+        "chip_bg": "#0B1B30",
+        "chip_border": "#38BDF8"
+      },
+      "subtitulos": {
+        "estilo": "caja_azul_4_esquinas",
+        "posicion": "abajo",
+        "resaltado": "caja_azul",
+        "caja_azul": true,
+        "palabras_por_bloque": 4,
+        "tamano": 56
+      },
+      "overlays": {
+        "banner_superior": false,
+        "tarjeta_dato": true,
+        "sello_auto": false,
+        "contador_auto": false
+      },
+      "ritmo": {
+        "min": 3,
+        "max": 5
+      },
+      "sfx": false
+    },
+    "ui_editorial": {
+      "id": "ui_editorial",
+      "nombre": "UI Editorial",
+      "lema": "Glass oscuro cálido, SaaS",
+      "descripcion": "Tarjetas glassmorphic oscuras cálidas estilo SaaS/editorial, subtítulos arriba mezclando sans + serif itálica palabra por palabra, cero sellos y cero caja azul.",
+      "thumb": "/presets/ui_editorial.png",
+      "modo_sugerido": "auto",
+      "base_tecnica": "remotion_project_ported",
+      "apoyos": [
+        "launch_video_from_your_website",
+        "real_ui_motion_graphics"
+      ],
+      "paleta": {
+        "bg": "#1B1512",
+        "surface": "#2A211B",
+        "accent": "#F6C177",
+        "accent2": "#E88B6A",
+        "text": "#FFF6EA",
+        "muted": "#D8C4B2",
+        "highlight": "#F6C177",
+        "chip_bg": "#241C17",
+        "chip_border": "#F6C177"
+      },
+      "subtitulos": {
+        "estilo": "editorial_sans_serif",
+        "posicion": "arriba",
+        "resaltado": "serif",
+        "caja_azul": false,
+        "palabras_por_bloque": 3,
+        "tamano": 54
+      },
+      "overlays": {
+        "banner_superior": false,
+        "tarjeta_dato": false,
+        "sello_auto": false,
+        "contador_auto": false
+      },
+      "ritmo": {
+        "min": 3,
+        "max": 5
+      },
+      "sfx": false
+    },
+    "faceless": {
+      "id": "faceless",
+      "nombre": "Faceless Explainer",
+      "lema": "HyperFrames inteligente",
+      "descripcion": "Faceless Explainer inteligente: el Director combina según el guion escenas ilustradas/código, B-roll gratis (Pexels/Pixabay/NASA/Wikimedia), recortes Real-UI si cita noticias/datos, tipografía 3D puntual para fechas/cifras, SFX automáticos y subtítulos sincronizados.",
+      "thumb": "/presets/faceless.png",
+      "modo_sugerido": "auto",
+      "base_tecnica": "faceless_explainer",
+      "apoyos": [
+        "real_ui_motion_graphics",
+        "3d_type",
+        "launch_video_from_your_website",
+        "edit_your_own_footage",
+        "generative_motion"
+      ],
+      "paleta": {
+        "bg": "#0B1220",
+        "surface": "#111C2F",
+        "accent": "#F59E0B",
+        "accent2": "#38BDF8",
+        "text": "#FFFFFF",
+        "muted": "#AFC0D6",
+        "highlight": "#FDBA74",
+        "chip_bg": "#0B1220",
+        "chip_border": "#F59E0B"
+      },
+      "subtitulos": {
+        "estilo": "faceless_moderno",
+        "posicion": "abajo",
+        "resaltado": "color",
+        "caja_azul": false,
+        "palabras_por_bloque": 4,
+        "tamano": 58
+      },
+      "overlays": {
+        "banner_superior": false,
+        "tarjeta_dato": true,
+        "sello_auto": false,
+        "contador_auto": false
+      },
+      "ritmo": {
+        "min": 3,
+        "max": 5
+      },
+      "sfx": true
+    }
+  },
+  "reglas_seleccion": [
+    "El preset define la técnica base; las técnicas de apoyo se usan como máximo en 1 escena cada una y nunca más de 2 escenas de apoyo por video.",
+    "3d_type SOLO si la escena contiene una fecha, cifra o porcentaje literal en el texto; nunca para palabras de relleno.",
+    "real_ui_motion_graphics SOLO si la escena cita estudio, informe, noticia, documento, fuente o dato verificable.",
+    "launch_video_from_your_website SOLO si la escena habla de una web, app o lanzamiento digital.",
+    "edit_your_own_footage se activa automáticamente cuando el usuario sube imagen o clip MP4 (máx. 5 s) en Modo Asistido.",
+    "remake_any_video SOLO si el usuario envía una referencia del Espía al creador.",
+    "faceless_explainer alterna ilustración, B-roll, Real-UI y tipografía 3D según el contenido, sin mezclar todo en una sola escena.",
+    "Cada escena dura entre 3 y 5 segundos; el ritmo visual cambia de escena/plano en ese rango.",
+    "Prohibido inventar sellos, contadores o píldoras: si el dato no está literalmente en el guion de esa escena, no se muestra.",
+    "Los resaltados solo pueden ser palabras clave reales, cifras o nombres propios; nunca artículos ni conectores."
+  ],
+  "prohibiciones": [
+    "No usar etiquetas internas en pantalla: HOOK VIRAL, CONTEXTO, EXPLICACIÓN, CIERRE.",
+    "No usar plantillas mad-libs con frases rotas.",
+    "No usar la caja azul de 4 esquinas fuera de infografia_vector; y dentro de ese preset SOLO en palabras clave reales o números.",
+    "No usar subtítulos con bucle ni congelados: filtro estricto currentMs >= startMs && currentMs < endMs.",
+    "No dejar silencio muerto al final: la duración del MP4 sigue a la voz (máx. 0.5 s de cola).",
+    "No usar Wan 2.2, LTX ni modelos pesados de video local (PC Windows sin GPU NVIDIA RTX)."
+  ],
+  "skills_repos": [
+    {
+      "repo": "artemnovitckii/claude-animation-skills",
+      "url": "https://github.com/artemnovitckii/claude-animation-skills",
+      "rol": "Animación, 3D y dirección (skills de animación)"
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "rol": "Motor/catálogo HyperFrames y skills de video HTML→MP4"
+    },
+    {
+      "repo": "heygen-com/hyperframes-community-skills",
+      "url": "https://github.com/heygen-com/hyperframes-community-skills",
+      "rol": "Skills de comunidad HyperFrames"
+    },
+    {
+      "repo": "fahniazz/claude-shorts-skills",
+      "url": "https://github.com/fahniazz/claude-shorts-skills",
+      "rol": "Skills para shorts verticales"
+    },
+    {
+      "repo": "petergyang/video-explainer",
+      "url": "https://github.com/petergyang/video-explainer",
+      "rol": "Explicadores de video"
+    },
+    {
+      "repo": "educlopez/diorama",
+      "url": "https://github.com/educlopez/diorama",
+      "rol": "Escenas diorama / 3D"
+    },
+    {
+      "repo": "charlie947/motion-graphics-skills",
+      "url": "https://github.com/charlie947/motion-graphics-skills",
+      "rol": "Motion graphics"
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "url": "https://github.com/remotion-dev/skills",
+      "rol": "Skills oficiales de Remotion"
+    },
+    {
+      "repo": "haidrrrry/claude-remotion-skill",
+      "url": "https://github.com/haidrrrry/claude-remotion-skill",
+      "rol": "Skill Remotion adicional"
+    },
+    {
+      "repo": "remotion-dev/template-three",
+      "url": "https://github.com/remotion-dev/template-three",
+      "rol": "Plantilla Remotion + Three.js (referencia)"
+    },
+    {
+      "repo": "remotion-dev/template-tiktok",
+      "url": "https://github.com/remotion-dev/template-tiktok",
+      "rol": "Plantilla TikTok vertical"
+    },
+    {
+      "repo": "SallyRS/video-director",
+      "url": "https://github.com/SallyRS/video-director",
+      "rol": "Referencia de dirección de video"
+    },
+    {
+      "repo": "win4r/video-director",
+      "url": "https://github.com/win4r/video-director",
+      "rol": "Referencia de dirección de video"
+    },
+    {
+      "repo": "lucas-martinic/polyfork-catalog",
+      "url": "https://github.com/lucas-martinic/polyfork-catalog",
+      "rol": "Catálogo de assets 3D low-poly"
+    },
+    {
+      "repo": "rough-stuff/rough",
+      "url": "https://github.com/rough-stuff/rough",
+      "rol": "Trazos dibujados a mano (roughjs ya en video-studio)"
+    },
+    {
+      "repo": "hassancs91/claude-faceless-shorts-creator",
+      "url": "https://github.com/hassancs91/claude-faceless-shorts-creator",
+      "rol": "Faceless: flujo de escenas, /vidtsx-2d-generator y /suggest-sfx"
+    },
+    {
+      "repo": "bilalnaseer/faceless-youtube-shorts",
+      "url": "https://github.com/bilalnaseer/faceless-youtube-shorts",
+      "rol": "Faceless YouTube shorts (npx skills add)"
+    },
+    {
+      "repo": "saquibjawedbit/squook-faceless-Video-generator",
+      "url": "https://github.com/saquibjawedbit/squook-faceless-Video-generator",
+      "rol": "B-roll gratis: Pexels, Pixabay, NASA, Wikimedia Commons"
+    },
+    {
+      "repo": "rany2/edge-tts",
+      "url": "https://github.com/rany2/edge-tts",
+      "rol": "Voz TTS (es-MX-JorgeNeural; alternativa es-ES-AlvaroNeural)",
+      "instalado": "pip"
+    },
+    {
+      "repo": "hexgrad/kokoro",
+      "url": "https://github.com/hexgrad/kokoro",
+      "rol": "Respaldo offline opcional (no bloqueante, no instalado por defecto)"
+    },
+    {
+      "repo": "OHF-Voice/piper1-gpl",
+      "url": "https://github.com/OHF-Voice/piper1-gpl",
+      "rol": "Respaldo offline opcional (no bloqueante, no instalado por defecto)"
+    },
+    {
+      "repo": "jianfch/stable-ts",
+      "url": "https://github.com/jianfch/stable-ts",
+      "rol": "Alineación palabra por palabra en CPU (modelo small, --language es)",
+      "instalado": "pip"
+    },
+    {
+      "repo": "jkawamoto/mcp-youtube-transcript",
+      "url": "https://github.com/jkawamoto/mcp-youtube-transcript",
+      "rol": "Espía YouTube: transcripciones vía MCP"
+    },
+    {
+      "repo": "HasData/tiktok-mcp",
+      "url": "https://github.com/HasData/tiktok-mcp",
+      "rol": "Espía TikTok con HASDATA_API_KEY de .env"
+    }
+  ],
+  "motores": {
+    "render": "Remotion (React → MP4) con Chrome headless y --gl=swangle; fallback 2D/SVG limpio sin WebGL en ARM64 sin GPU.",
+    "tts": "edge-tts (es-MX-JorgeNeural / es-ES-AlvaroNeural) + loudnorm -14 LUFS / -1.0 dBTP.",
+    "alineacion": "stable-ts small en CPU, --language es, salida captions.json.",
+    "guion": "LLM con clave en .env (opcional) → Ollama local (opcional) → modo manual limpio (siempre disponible). Nunca mad-libs.",
+    "prohibido": [
+      "Wan 2.2",
+      "LTX",
+      "modelos pesados de video local",
+      "OpenAI TTS"
+    ]
+  }
+}

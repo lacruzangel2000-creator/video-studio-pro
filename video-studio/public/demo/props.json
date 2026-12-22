@@ -1,0 +1,98 @@
+{
+  "title": "El secreto del desierto",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalDurationSec": 12,
+  "durationInFrames": 360,
+  "audioSrc": "/demo/voice.wav",
+  "captionsSrc": "/demo/captions.json",
+  "safeZones": {
+    "top": 240,
+    "sides": 120,
+    "bottom": 320
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "durationSec": 4,
+      "type": "LowPolyDesertScene",
+      "narration": "En el desierto, nadie escucha este secreto antiguo.",
+      "highlightWords": [
+        "desierto",
+        "secreto",
+        "antiguo"
+      ],
+      "pill": {
+        "texto": "HOOK VIRAL",
+        "color": "#DC2626"
+      },
+      "stamp": {
+        "texto": "SECRETO",
+        "activo": true
+      },
+      "counter": {
+        "from": 0,
+        "to": 3,
+        "suffix": "s",
+        "activo": true
+      },
+      "assetMode": "auto_3d",
+      "assetSrc": ""
+    },
+    {
+      "id": 2,
+      "durationSec": 4,
+      "type": "GlobeScene",
+      "narration": "Una ciudad perdida cambió la historia para siempre.",
+      "highlightWords": [
+        "perdida",
+        "historia"
+      ],
+      "pill": {
+        "texto": "CONTEXTO",
+        "color": "#111111"
+      },
+      "stamp": {
+        "texto": "",
+        "activo": false
+      },
+      "counter": {
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "activo": true
+      },
+      "assetMode": "auto_3d",
+      "assetSrc": ""
+    },
+    {
+      "id": 3,
+      "durationSec": 4,
+      "type": "BlueprintScene",
+      "narration": "Hoy, la ciencia revela lo que quedó oculto bajo la arena.",
+      "highlightWords": [
+        "ciencia",
+        "revela",
+        "oculto",
+        "arena"
+      ],
+      "pill": {
+        "texto": "EXPLICACIÓN",
+        "color": "#111111"
+      },
+      "stamp": {
+        "texto": "CLAVE",
+        "activo": true
+      },
+      "counter": {
+        "from": 0,
+        "to": 1,
+        "suffix": "",
+        "activo": false
+      },
+      "assetMode": "auto_3d",
+      "assetSrc": ""
+    }
+  ]
+}

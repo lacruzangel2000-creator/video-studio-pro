@@ -1,0 +1,226 @@
+{
+  "format": "remotion-captions-caption-array-v1",
+  "language": "es",
+  "model": "small",
+  "audio": "/tmp/opencode/audio_test/voice_norm.wav",
+  "script": "/root/ver qlq/guion.txt",
+  "count": 27,
+  "captions": [
+    {
+      "text": "En",
+      "startMs": 300,
+      "endMs": 320,
+      "timestampMs": 300,
+      "confidence": 0.0359378345310688,
+      "highlight": false
+    },
+    {
+      "text": " el",
+      "startMs": 320,
+      "endMs": 440,
+      "timestampMs": 320,
+      "confidence": 0.9976747632026672,
+      "highlight": false
+    },
+    {
+      "text": " desierto,",
+      "startMs": 440,
+      "endMs": 1060,
+      "timestampMs": 440,
+      "confidence": 0.9712522029876709,
+      "highlight": true
+    },
+    {
+      "text": " nadie",
+      "startMs": 1280,
+      "endMs": 1540,
+      "timestampMs": 1280,
+      "confidence": 0.053592562675476074,
+      "highlight": false
+    },
+    {
+      "text": " escucha",
+      "startMs": 1540,
+      "endMs": 2060,
+      "timestampMs": 1540,
+      "confidence": 0.988511860370636,
+      "highlight": false
+    },
+    {
+      "text": " este",
+      "startMs": 2060,
+      "endMs": 2260,
+      "timestampMs": 2060,
+      "confidence": 0.9728142023086548,
+      "highlight": false
+    },
+    {
+      "text": " secreto",
+      "startMs": 2260,
+      "endMs": 2760,
+      "timestampMs": 2260,
+      "confidence": 0.986759603023529,
+      "highlight": true
+    },
+    {
+      "text": " antiguo.",
+      "startMs": 2760,
+      "endMs": 3220,
+      "timestampMs": 2760,
+      "confidence": 0.9374033510684967,
+      "highlight": true
+    },
+    {
+      "text": " Una",
+      "startMs": 4140,
+      "endMs": 4300,
+      "timestampMs": 4140,
+      "confidence": 0.8649042844772339,
+      "highlight": false
+    },
+    {
+      "text": " ciudad",
+      "startMs": 4300,
+      "endMs": 4560,
+      "timestampMs": 4300,
+      "confidence": 0.9956076741218567,
+      "highlight": false
+    },
+    {
+      "text": " perdida",
+      "startMs": 4560,
+      "endMs": 5160,
+      "timestampMs": 4560,
+      "confidence": 0.9982630908489227,
+      "highlight": true
+    },
+    {
+      "text": " cambió",
+      "startMs": 5160,
+      "endMs": 5540,
+      "timestampMs": 5160,
+      "confidence": 0.9887304902076721,
+      "highlight": false
+    },
+    {
+      "text": " la",
+      "startMs": 5540,
+      "endMs": 5640,
+      "timestampMs": 5540,
+      "confidence": 0.9955682158470154,
+      "highlight": false
+    },
+    {
+      "text": " historia",
+      "startMs": 5640,
+      "endMs": 6020,
+      "timestampMs": 5640,
+      "confidence": 0.9772340059280396,
+      "highlight": true
+    },
+    {
+      "text": " para",
+      "startMs": 6020,
+      "endMs": 6300,
+      "timestampMs": 6020,
+      "confidence": 0.983564019203186,
+      "highlight": false
+    },
+    {
+      "text": " siempre.",
+      "startMs": 6300,
+      "endMs": 6800,
+      "timestampMs": 6300,
+      "confidence": 0.9242694973945618,
+      "highlight": false
+    },
+    {
+      "text": " Hoy,",
+      "startMs": 7680,
+      "endMs": 8040,
+      "timestampMs": 7680,
+      "confidence": 0.9782272577285767,
+      "highlight": false
+    },
+    {
+      "text": " la",
+      "startMs": 8420,
+      "endMs": 8440,
+      "timestampMs": 8420,
+      "confidence": 0.911861002445221,
+      "highlight": false
+    },
+    {
+      "text": " ciencia",
+      "startMs": 8440,
+      "endMs": 8800,
+      "timestampMs": 8440,
+      "confidence": 0.9466135501861572,
+      "highlight": true
+    },
+    {
+      "text": " revela",
+      "startMs": 8800,
+      "endMs": 9280,
+      "timestampMs": 8800,
+      "confidence": 0.972601592540741,
+      "highlight": true
+    },
+    {
+      "text": " lo",
+      "startMs": 9280,
+      "endMs": 9400,
+      "timestampMs": 9280,
+      "confidence": 0.9909203052520752,
+      "highlight": false
+    },
+    {
+      "text": " que",
+      "startMs": 9400,
+      "endMs": 9560,
+      "timestampMs": 9400,
+      "confidence": 0.9983615279197693,
+      "highlight": false
+    },
+    {
+      "text": " quedó",
+      "startMs": 9560,
+      "endMs": 9880,
+      "timestampMs": 9560,
+      "confidence": 0.9961449801921844,
+      "highlight": false
+    },
+    {
+      "text": " oculto",
+      "startMs": 9880,
+      "endMs": 10340,
+      "timestampMs": 9880,
+      "confidence": 0.9894891977310181,
+      "highlight": true
+    },
+    {
+      "text": " bajo",
+      "startMs": 10340,
+      "endMs": 10460,
+      "timestampMs": 10340,
+      "confidence": 0.9787623286247253,
+      "highlight": false
+    },
+    {
+      "text": " la",
+      "startMs": 10460,
+      "endMs": 10700,
+      "timestampMs": 10460,
+      "confidence": 0.9975371360778809,
+      "highlight": false
+    },
+    {
+      "text": " arena.",
+      "startMs": 10700,
+      "endMs": 11100,
+      "timestampMs": 10700,
+      "confidence": 0.959545373916626,
+      "highlight": true
+    }
+  ]
+}
